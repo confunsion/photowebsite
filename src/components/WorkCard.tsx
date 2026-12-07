@@ -19,7 +19,7 @@ export function WorkCard({ work, index, onSelect }: WorkCardProps) {
       >
         <div className="relative overflow-hidden bg-[#151515]" style={{ aspectRatio: work.ratio }}>
           <ResponsiveImage
-            localSrc={work.localSrc}
+            localSrc={work.cover}
             placeholderSrc={work.placeholderSrc}
             alt={work.alt}
             className="h-full w-full object-cover"

@@ -8,27 +8,40 @@ import { Lightbox } from './components/Lightbox'
 import { PlaylistPlayer } from './components/PlaylistPlayer'
 import { TargetCursor } from './components/TargetCursor'
 import { Works } from './components/Works'
+import { galleryWorks, works } from './data/works'
 import { useLenis } from './hooks/useLenis'
+
+type ViewerSource = 'works' | 'gallery'
+
+interface ViewerState {
+  source: ViewerSource
+  index: number
+}
 
 export default function App() {
   const lenisRef = useLenis()
   const triggerRef = useRef<HTMLButtonElement | null>(null)
-  const [activeWorkIndex, setActiveWorkIndex] = useState<number | null>(null)
+  const [viewer, setViewer] = useState<ViewerState | null>(null)
 
-  const openLightbox = useCallback((index: number, trigger?: HTMLButtonElement | null) => {
-    triggerRef.current = trigger ?? null
-    setActiveWorkIndex(index)
+  const openWork = useCallback((index: number, trigger: HTMLButtonElement) => {
+    triggerRef.current = trigger
+    setViewer({ source: 'works', index })
   }, [])
 
-  const closeLightbox = useCallback(() => {
-    setActiveWorkIndex(null)
+  const openGalleryItem = useCallback((index: number) => {
+    triggerRef.current = null
+    setViewer({ source: 'gallery', index })
+  }, [])
+
+  const closeViewer = useCallback(() => {
+    setViewer(null)
     requestAnimationFrame(() => triggerRef.current?.focus())
   }, [])
 
   useEffect(() => {
-    if (activeWorkIndex === null) lenisRef.current?.start()
+    if (viewer === null) lenisRef.current?.start()
     else lenisRef.current?.stop()
-  }, [activeWorkIndex, lenisRef])
+  }, [viewer, lenisRef])
 
   return (
     <div className="bg-ink">
@@ -36,12 +49,16 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-        <Works onSelect={openLightbox} />
-        <Gallery onSelect={openLightbox} />
+        <Works onSelect={openWork} />
+        <Gallery onSelect={openGalleryItem} />
         <About />
         <Contact />
       </main>
-      <Lightbox activeIndex={activeWorkIndex} onChange={setActiveWorkIndex} onClose={closeLightbox} />
+      <Lightbox
+        items={viewer?.source === 'gallery' ? galleryWorks : works}
+        activeIndex={viewer ? viewer.index : null}
+        onClose={closeViewer}
+      />
       <PlaylistPlayer />
     </div>
   )

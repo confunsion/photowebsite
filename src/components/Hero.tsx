@@ -81,7 +81,7 @@ export function Hero() {
       )}
       <div className="hero-shade pointer-events-none absolute inset-0 z-[15]" />
 
-      <div className="relative z-20 mx-auto grid h-full max-w-site grid-rows-[1fr_auto] gap-5 px-5 pb-32 pt-24 md:px-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:grid-rows-1 lg:items-center lg:gap-10 lg:pb-28 xl:px-10">
+      <div className="relative z-20 mx-auto grid h-full max-w-site grid-rows-[1fr_auto] gap-5 px-5 pb-32 pt-24 md:px-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:grid-rows-1 lg:items-center lg:gap-10 lg:pb-[76px] xl:px-10">
         <div className="relative self-center lg:translate-y-[6vh]">
           <div className="relative h-[205px] md:h-[290px] lg:h-[330px]" aria-live="polite">
             <HeroCopy key={currentSlide.id} slide={currentSlide} type="current" />
@@ -122,7 +122,7 @@ export function Hero() {
           </StarBorder>
         </div>
 
-        <div className="min-w-0 self-end overflow-hidden py-3 lg:self-center lg:translate-y-[6vh]">
+        <div className="min-w-0 self-end overflow-hidden py-3 lg:ml-auto lg:mr-[64px] min-[1828px]:mr-0 lg:w-[calc(4*clamp(6rem,9.6vw,9.5rem)_+_3rem)]">
           <div data-hero-track className="flex gap-3 md:gap-4">
             {trackIndices.map((slideIndex, position) => {
               const slide = heroSlides[slideIndex]
@@ -134,7 +134,7 @@ export function Hero() {
                   data-slide-index={slideIndex}
                   disabled={isTransitioning}
                   onClick={() => goTo(slideIndex, 1)}
-                  className="group relative aspect-[2/3] w-28 shrink-0 overflow-hidden rounded-lg bg-[#151515] text-left shadow-[0_18px_45px_rgba(0,0,0,0.24)] sm:w-32 md:w-36 lg:w-[clamp(7.5rem,12.5vw,12.5rem)]"
+                  className="group relative aspect-[2/3] w-28 shrink-0 overflow-hidden rounded-lg bg-[#151515] text-left shadow-[0_18px_45px_rgba(0,0,0,0.24)] sm:w-32 md:w-36 lg:w-[clamp(6rem,9.6vw,9.5rem)]"
                   aria-label={`Show ${slide.title.join(' ')}`}
                 >
                   <ResponsiveImage
@@ -161,7 +161,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="absolute bottom-7 left-5 right-5 z-20 flex items-center gap-4 md:bottom-9 md:left-8 md:right-8 md:gap-6 xl:left-10 xl:right-10">
+      <div className="absolute bottom-7 left-5 z-20 flex items-center gap-4 md:bottom-9 md:left-8 md:gap-6 xl:left-10">
         <div className="flex items-center gap-2.5">
           <button
             type="button"
@@ -181,24 +181,6 @@ export function Hero() {
           >
             <ArrowIcon direction="right" className="h-4 w-4" />
           </button>
-        </div>
-
-        <div className="h-px flex-1 overflow-hidden bg-paper/20">
-          <div data-hero-progress className="h-full origin-left scale-x-0 bg-white" />
-        </div>
-
-        <div className="flex items-baseline gap-2 tabular-nums">
-          <div className="relative h-8 w-9 overflow-hidden text-right font-serif text-3xl leading-8 text-paper md:w-11 md:text-4xl">
-            <span key={currentIndex} data-hero-counter="current" className="absolute inset-0">
-              {String(currentIndex + 1).padStart(2, '0')}
-            </span>
-            {transition && (
-              <span data-hero-counter="incoming" className="absolute inset-0">
-                {String(transition.to + 1).padStart(2, '0')}
-              </span>
-            )}
-          </div>
-          <span className="text-[9px] tracking-[0.14em] text-paper/45">/ {String(heroSlides.length).padStart(2, '0')}</span>
         </div>
       </div>
     </section>

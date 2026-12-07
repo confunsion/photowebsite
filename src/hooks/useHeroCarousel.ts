@@ -103,8 +103,6 @@ export function useHeroCarousel(rootRef: RefObject<HTMLElement>, slides: HeroSli
     const incomingLines = incomingCopy.querySelectorAll<HTMLElement>('[data-hero-line]')
     const currentAux = currentCopy.querySelectorAll<HTMLElement>('[data-hero-aux]')
     const incomingAux = incomingCopy.querySelectorAll<HTMLElement>('[data-hero-aux]')
-    const currentCounter = root.querySelector<HTMLElement>('[data-hero-counter="current"]')!
-    const incomingCounter = root.querySelector<HTMLElement>('[data-hero-counter="incoming"]')!
     const direction = transition.direction
 
     let initialClip = 'inset(0px 100% 0px 0px round 0px)'
@@ -126,8 +124,7 @@ export function useHeroCarousel(rootRef: RefObject<HTMLElement>, slides: HeroSli
     gsap.set(track, { x: direction === -1 ? -step : 0, willChange: 'transform' })
     gsap.set(incomingLines, { yPercent: direction === 1 ? 110 : -110 })
     gsap.set(incomingAux, { y: direction === 1 ? 18 : -18, opacity: 0 })
-    gsap.set(incomingCounter, { yPercent: direction === 1 ? 110 : -110 })
-    gsap.set([...currentLines, ...incomingLines, currentCounter, incomingCounter], { willChange: 'transform' })
+    gsap.set([...currentLines, ...incomingLines], { willChange: 'transform' })
     gsap.set([...currentAux, ...incomingAux], { willChange: 'transform, opacity' })
     if (targetCard) gsap.set(targetCard, { willChange: 'transform, opacity' })
 
@@ -173,8 +170,6 @@ export function useHeroCarousel(rootRef: RefObject<HTMLElement>, slides: HeroSli
         ease: 'power3.in',
       }, 0.08)
       .to(currentAux, { y: direction === 1 ? -12 : 12, opacity: 0, duration: 0.35, ease: 'power2.in' }, 0.08)
-      .to(currentCounter, { yPercent: direction === 1 ? -110 : 110, duration: 0.45, ease: 'power3.inOut' }, 0.08)
-      .to(incomingCounter, { yPercent: 0, duration: 0.55, ease: 'power3.out' }, 0.18)
       .to(incomingAux, {
         y: 0,
         opacity: 1,
@@ -197,18 +192,10 @@ export function useHeroCarousel(rootRef: RefObject<HTMLElement>, slides: HeroSli
   useEffect(() => {
     if (reducedMotion || transition || !rootRef.current) return
 
-    const progress = rootRef.current.querySelector<HTMLElement>('[data-hero-progress]')!
-    gsap.set(progress, { willChange: 'transform' })
-    const progressTween = gsap.fromTo(progress,
-      { scaleX: 0 },
-      { scaleX: 1, duration: AUTOPLAY_DELAY, ease: 'none' },
-    )
     const autoplay = gsap.delayedCall(AUTOPLAY_DELAY, goToNext)
 
     return () => {
       autoplay.kill()
-      progressTween.kill()
-      gsap.set(progress, { scaleX: 0, clearProps: 'willChange' })
     }
   }, [currentIndex, goToNext, reducedMotion, rootRef, transition])
 
