@@ -10,31 +10,31 @@ export interface Track {
 
 export const tracks: Track[] = [
   {
-    id: 'aurora-drift',
-    title: 'Aurora Drift',
+    id: 'little-things',
+    title: 'Little Things',
     artist: 'Elias North',
-    src: asset('/audio/01-aurora-drift.mp3'),
+    src: asset('/audio/01-Little Things.mp3'),
     cover: asset('/images/covers/cover-01.jpg'),
   },
   {
-    id: 'northern-static',
-    title: 'Northern Static',
+    id: 'future-love',
+    title: 'Future Love',
     artist: 'Elias North',
-    src: asset('/audio/02-northern-static.mp3'),
+    src: asset('/audio/02-Future Love.mp3'),
     cover: asset('/images/covers/cover-02.jpg'),
   },
   {
-    id: 'slow-tide',
-    title: 'Slow Tide',
+    id: 'always',
+    title: 'Always',
     artist: 'Elias North',
-    src: asset('/audio/03-slow-tide.mp3'),
+    src: asset('/audio/03-Always.mp3'),
     cover: asset('/images/covers/cover-03.jpg'),
   },
   {
-    id: 'field-recording',
-    title: 'Field Recording',
+    id: 'only-one',
+    title: 'Only One',
     artist: 'Elias North',
-    src: asset('/audio/04-field-recording.mp3'),
+    src: asset('/audio/04-Only One.mp3'),
     cover: asset('/images/covers/cover-04.jpg'),
   },
 ]
