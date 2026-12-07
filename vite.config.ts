@@ -60,7 +60,7 @@ function mediaManifest(): Plugin {
   }
 }
 
-export default defineConfig(({ command }) => ({
-  base: command === 'build' ? '/photowebsite/' : '/',
+export default defineConfig({
+  base: '/',
   plugins: [react(), mediaManifest()],
-}))
+})
