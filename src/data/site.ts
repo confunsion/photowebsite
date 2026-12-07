@@ -3,7 +3,7 @@ import { asset } from './asset'
 export const site = {
   name: 'Elias North',
   role: 'Photographer & Visual Storyteller',
-  location: 'Based in Copenhagen, working worldwide',
+  location: 'Based in Foshan, working across Guangdong',
   email: 'hello@eliasnorth.studio',
   portrait: {
     localSrc: asset('/images/about/portrait.jpg'),
@@ -12,8 +12,8 @@ export const site = {
   },
   about: [
     'I photograph the spaces between movement and stillness.',
-    'Drawn to natural light, remote landscapes and honest human stories.',
-    'Available worldwide for editorial, commercial and personal projects.',
+    'Drawn to natural light, street rituals and the people who keep a city moving.',
+    'Available across Guangdong for editorial, commercial and personal projects.',
   ],
   stats: [
     { value: '12', label: 'Years photographing' },
