@@ -1,0 +1,14 @@
+.split-parent .split-word,
+.split-parent .split-char,
+.split-parent .split-line {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.split-parent .split-line {
+  display: block;
+}
+
+.split-parent .split-word {
+  overflow-wrap: break-word;
+}

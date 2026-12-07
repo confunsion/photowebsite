@@ -1,0 +1,101 @@
+.lanyard {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-top: 56px;
+}
+
+.lanyard__swing {
+  position: relative;
+  width: 240px;
+  max-width: 100%;
+  transform-origin: 50% 0;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.lanyard__swing[data-dragging] {
+  cursor: grabbing;
+}
+
+.lanyard__straps {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -56px;
+  width: 100%;
+  height: 60px;
+  overflow: visible;
+  fill: none;
+  stroke: rgba(237, 237, 234, 0.32);
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+}
+
+.lanyard__clasp {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 9999px;
+  background: #ededed;
+  opacity: 0.75;
+  box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.55);
+}
+
+.lanyard__card {
+  position: relative;
+  box-sizing: border-box;
+  padding: 8px 8px 10px;
+  border-radius: 12px;
+  background: #ededea;
+  color: #0a0a0a;
+  box-shadow:
+    0 24px 50px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(10, 10, 10, 0.08);
+}
+
+.lanyard__slot {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 30px;
+  height: 5px;
+  margin-left: -15px;
+  border-radius: 3px;
+  background: rgba(10, 10, 10, 0.12);
+  box-shadow: inset 0 1px 2px rgba(10, 10, 10, 0.28);
+}
+
+.lanyard__photo {
+  margin-top: 12px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #151515;
+}
+
+.lanyard__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 4px 2px;
+}
+
+.lanyard__name {
+  margin: 0;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 19px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.lanyard__role {
+  margin: 0;
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(10, 10, 10, 0.5);
+}
