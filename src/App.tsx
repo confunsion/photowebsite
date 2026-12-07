@@ -6,6 +6,7 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Lightbox } from './components/Lightbox'
 import { PlaylistPlayer } from './components/PlaylistPlayer'
+import { Preloader } from './components/Preloader'
 import { TargetCursor } from './components/TargetCursor'
 import { Works } from './components/Works'
 import { galleryWorks, works } from './data/works'
@@ -22,6 +23,7 @@ export default function App() {
   const lenisRef = useLenis()
   const triggerRef = useRef<HTMLButtonElement | null>(null)
   const [viewer, setViewer] = useState<ViewerState | null>(null)
+  const [introDone, setIntroDone] = useState(false)
 
   const openWork = useCallback((index: number, trigger: HTMLButtonElement) => {
     triggerRef.current = trigger
@@ -39,9 +41,9 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (viewer === null) lenisRef.current?.start()
+    if (viewer === null && introDone) lenisRef.current?.start()
     else lenisRef.current?.stop()
-  }, [viewer, lenisRef])
+  }, [viewer, introDone, lenisRef])
 
   return (
     <div className="bg-ink">
@@ -60,6 +62,7 @@ export default function App() {
         onClose={closeViewer}
       />
       <PlaylistPlayer />
+      {!introDone && <Preloader onDone={() => setIntroDone(true)} />}
     </div>
   )
 }

@@ -5,7 +5,7 @@ dist
 .trae
 .screenshots
 .trae-html-share-packages
-public/images/_originals/
+_originals/
 public/images/works/*.jpg
 public/images/works/*.jpeg
 public/images/works/*.png

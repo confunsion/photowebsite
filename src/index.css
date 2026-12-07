@@ -46,8 +46,33 @@ button {
   outline-offset: 5px;
 }
 
-.hero-shade {
-  background: linear-gradient(180deg, rgba(10, 10, 10, 0.56) 0%, rgba(10, 10, 10, 0.06) 38%, rgba(10, 10, 10, 0.84) 100%);
+.preloader__value {
+  font-family: ui-monospace, 'SFMono-Regular', 'Courier New', monospace;
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.82;
+  letter-spacing: 0.04em;
+  color: #ededea;
+}
+
+.preloader__cells {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.preloader__cell {
+  width: 6px;
+  height: 6px;
+  background: rgba(237, 237, 234, 0.16);
+}
+
+.preloader__cell--on {
+  background: #ededea;
+}
+
+.hero-shade {  background: linear-gradient(180deg, rgba(10, 10, 10, 0.56) 0%, rgba(10, 10, 10, 0.06) 38%, rgba(10, 10, 10, 0.84) 100%);
 }
 
 .work-card__shade {
