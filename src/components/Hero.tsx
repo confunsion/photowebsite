@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import { heroSlides, type HeroSlide } from '../data/works'
 import { useHeroCarousel } from '../hooks/useHeroCarousel'
 import { ArrowIcon } from './ArrowIcon'
@@ -55,7 +55,7 @@ export function Hero() {
   const incomingSlide = transition ? heroSlides[transition.to] : null
 
   return (
-    <section ref={heroRef} id="top" className="relative h-[100svh] min-h-[680px] overflow-hidden bg-ink" aria-label="Featured photography">
+    <section ref={heroRef} id="top" className="relative h-[100svh] min-h-[680px] overflow-hidden bg-ink" aria-label="Featured photography" style={{ '--thumb-w': 'clamp(6.4rem,10.8vw,10.5rem)' } as CSSProperties}>
       <div data-hero-current-background key={currentSlide.id} className="absolute inset-0">
         <ResponsiveImage
           localSrc={currentSlide.localSrc}
@@ -122,7 +122,7 @@ export function Hero() {
           </StarBorder>
         </div>
 
-        <div className="min-w-0 self-end overflow-hidden py-3 lg:ml-auto lg:mr-[64px] min-[1828px]:mr-0 lg:w-[calc(4*clamp(6rem,9.6vw,9.5rem)_+_3rem)]">
+        <div className="min-w-0 self-end overflow-hidden py-3 lg:ml-auto lg:mr-[64px] min-[1828px]:mr-0 lg:w-[calc(4*var(--thumb-w)_+_3rem)] lg:translate-y-[24px]">
           <div data-hero-track className="flex gap-3 md:gap-4">
             {trackIndices.map((slideIndex, position) => {
               const slide = heroSlides[slideIndex]
@@ -134,7 +134,7 @@ export function Hero() {
                   data-slide-index={slideIndex}
                   disabled={isTransitioning}
                   onClick={() => goTo(slideIndex, 1)}
-                  className="group relative aspect-[2/3] w-28 shrink-0 overflow-hidden rounded-lg bg-[#151515] text-left shadow-[0_18px_45px_rgba(0,0,0,0.24)] sm:w-32 md:w-36 lg:w-[clamp(6rem,9.6vw,9.5rem)]"
+                  className="group relative aspect-[2/3] w-28 shrink-0 overflow-hidden rounded-lg bg-[#151515] text-left shadow-[0_18px_45px_rgba(0,0,0,0.24)] sm:w-32 md:w-36 lg:w-[var(--thumb-w)]"
                   aria-label={`Show ${slide.title.join(' ')}`}
                 >
                   <ResponsiveImage
@@ -161,7 +161,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="absolute bottom-7 left-5 z-20 flex items-center gap-4 md:bottom-9 md:left-8 md:gap-6 xl:left-10">
+      <div className="absolute bottom-7 left-5 z-20 flex items-center gap-4 md:bottom-9 md:left-8 md:gap-6 lg:bottom-[calc(42px+0.75*var(--thumb-w))] xl:left-10">
         <div className="flex items-center gap-2.5">
           <button
             type="button"

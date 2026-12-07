@@ -126,8 +126,11 @@
   height: 100%;
   padding: 12px;
   background:
-    radial-gradient(120% 70% at 10% 0%, rgba(255, 255, 255, 0.07), transparent 62%),
-    linear-gradient(168deg, #191919 0%, #0b0b0b 58%, #131313 100%);
+    radial-gradient(120% 70% at 10% 0%, rgba(255, 255, 255, 0.12), transparent 62%),
+    rgba(14, 14, 14, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
   color: #ffffff;
 }
 
@@ -169,9 +172,9 @@
   width: 26px;
   height: 26px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 50%;
-  background: rgba(10, 10, 10, 0.5);
+  background: rgba(10, 10, 10, 0.62);
   color: #ffffff;
   backdrop-filter: blur(6px);
   transition:
@@ -185,8 +188,8 @@
 }
 
 .pl-collapse svg {
-  width: 12px;
-  height: 12px;
+  width: 13px;
+  height: 13px;
 }
 
 .pl-transport {
