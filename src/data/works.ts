@@ -1,4 +1,5 @@
 import media from 'virtual:media'
+import { asset } from './asset'
 
 export type ImageRatio = '3 / 2' | '2 / 3'
 
@@ -44,7 +45,7 @@ function resolveFiles(folder: string, declared: string[]): string[] {
 }
 
 function createWork({ files, ...work }: WorkSource): Work {
-  const folder = `/images/works/${work.id}`
+  const folder = asset(`/images/works/${work.id}`)
   const images = resolveFiles(`works/${work.id}`, files).map((file) => `${folder}/${file}`)
 
   return { ...work, folder, images, cover: images[0] }
@@ -58,7 +59,7 @@ export const heroSlides: HeroSlide[] = [
     title: ['Silent', 'Altitudes'],
     location: 'Bernese Oberland, Switzerland',
     description: 'High places, quiet light. A study of scale and solitude in the Swiss Alps.',
-    localSrc: '/images/hero/hero-01.jpg',
+    localSrc: asset('/images/hero/hero-01.jpg'),
     placeholderSrc: heroPlaceholder,
     thumbnailPlaceholderSrc: heroPlaceholder,
     alt: 'Mountain range rising above a quiet alpine valley',
@@ -68,7 +69,7 @@ export const heroSlides: HeroSlide[] = [
     title: ['Northern', 'Stillness'],
     location: 'Lofoten, Norway',
     description: 'Tracing the soft silence of Norway’s northern coastline.',
-    localSrc: '/images/hero/hero-02.jpg',
+    localSrc: asset('/images/hero/hero-02.jpg'),
     placeholderSrc: heroPlaceholder,
     thumbnailPlaceholderSrc: heroPlaceholder,
     alt: 'Snow covered mountain beneath a starry northern sky',
@@ -78,7 +79,7 @@ export const heroSlides: HeroSlide[] = [
     title: ['Quiet', 'Passages'],
     location: 'Kyoto, Japan',
     description: 'Fleeting moments and patient frames from a city between old and new.',
-    localSrc: '/images/hero/hero-03.jpg',
+    localSrc: asset('/images/hero/hero-03.jpg'),
     placeholderSrc: heroPlaceholder,
     thumbnailPlaceholderSrc: heroPlaceholder,
     alt: 'A still lake surrounded by trees and distant mountains',
@@ -88,7 +89,7 @@ export const heroSlides: HeroSlide[] = [
     title: ['Where Earth', 'Meets Light'],
     location: 'Reykjanes, Iceland',
     description: 'Following the last light across Iceland’s raw and open terrain.',
-    localSrc: '/images/hero/hero-04.jpg',
+    localSrc: asset('/images/hero/hero-04.jpg'),
     placeholderSrc: heroPlaceholder,
     thumbnailPlaceholderSrc: heroPlaceholder,
     alt: 'Warm evening light falling across an open desert landscape',
@@ -98,7 +99,7 @@ export const heroSlides: HeroSlide[] = [
     title: ['Above the', 'Silence'],
     location: 'Cappadocia, Türkiye',
     description: 'A quiet ascent above carved valleys and the colours of early morning.',
-    localSrc: '/images/hero/hero-05.jpg',
+    localSrc: asset('/images/hero/hero-05.jpg'),
     placeholderSrc: heroPlaceholder,
     thumbnailPlaceholderSrc: heroPlaceholder,
     alt: 'Hot air balloons rising above the valleys of Cappadocia',
@@ -226,7 +227,7 @@ interface GallerySource {
 }
 
 function createGalleryItem({ files, ...item }: GallerySource): Portfolio {
-  const folder = `/images/gallery/${item.id}`
+  const folder = asset(`/images/gallery/${item.id}`)
   const images = resolveFiles(`gallery/${item.id}`, files).map((file) => `${folder}/${file}`)
 
   return { ...item, folder, images, cover: images[0] }

@@ -1,10 +1,12 @@
+import { asset } from './asset'
+
 export const site = {
   name: 'Elias North',
   role: 'Photographer & Visual Storyteller',
   location: 'Based in Copenhagen, working worldwide',
   email: 'hello@eliasnorth.studio',
   portrait: {
-    localSrc: '/images/about/portrait.jpg',
+    localSrc: asset('/images/about/portrait.jpg'),
     placeholderSrc: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1000&h=1500&q=85',
     alt: 'Portrait of photographer Elias North',
   },
