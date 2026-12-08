@@ -4,7 +4,7 @@ export const site = {
   name: 'Elias North',
   role: 'Photographer & Visual Storyteller',
   location: 'Based in Foshan, working across Guangdong',
-  email: 'hello@eliasnorth.studio',
+  email: '13674012312@163.com',
   portrait: {
     localSrc: asset('/images/about/portrait.jpg'),
     placeholderSrc: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1000&h=1500&q=85',

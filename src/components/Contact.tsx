@@ -1,9 +1,39 @@
+import { useEffect, useRef, useState } from 'react'
 import { site } from '../data/site'
 import { asset } from '../data/asset'
 import { ArrowIcon } from './ArrowIcon'
 import { ScrollReveal } from './ScrollReveal'
 
 export function Contact() {
+  const [copied, setCopied] = useState(false)
+  const timerRef = useRef<number | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current)
+    }
+  }, [])
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(site.email)
+    } catch {
+      const field = document.createElement('textarea')
+      field.value = site.email
+      field.setAttribute('readonly', '')
+      field.style.position = 'fixed'
+      field.style.opacity = '0'
+      document.body.appendChild(field)
+      field.select()
+      document.execCommand('copy')
+      document.body.removeChild(field)
+    }
+
+    setCopied(true)
+    if (timerRef.current) window.clearTimeout(timerRef.current)
+    timerRef.current = window.setTimeout(() => setCopied(false), 1800)
+  }
+
   return (
     <section
       id="contact"
@@ -41,21 +71,54 @@ export function Contact() {
         </div>
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-site flex-1 items-end px-5 pb-16 md:px-8 md:pb-20 xl:px-10">
-        <div>
+      <div className="relative mx-auto flex w-full max-w-site flex-1 items-center px-5 md:px-8 xl:px-10">
+        <ScrollReveal
+          containerClassName="max-w-[19ch] font-serif text-[clamp(2rem,4.2vw,3.75rem)] leading-[1.02] tracking-[-0.03em] text-paper/90"
+          baseOpacity={0.14}
+          stagger={0.04}
+        >
+          Let&apos;s make something worth looking at.
+        </ScrollReveal>
+      </div>
+
+      <div className="relative mx-auto w-full max-w-site px-5 pb-16 md:px-8 md:pb-20 xl:px-10">
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div>
+            <ScrollReveal
+              containerClassName="mb-3 text-[10px] uppercase tracking-[0.2em] text-paper/50"
+              baseOpacity={0.14}
+              stagger={0.03}
+            >
+              Start a conversation
+            </ScrollReveal>
+            <div className="flex items-center gap-4">
+              <button
+                type="button"
+                onClick={copyEmail}
+                className="text-left text-sm leading-6 text-paper/85 underline-offset-4 transition-colors duration-300 hover:text-accent md:text-base"
+                aria-label={`Copy email address ${site.email}`}
+              >
+                {copied ? 'Copied to clipboard' : site.email}
+              </button>
+              <a
+                href={`mailto:${site.email}`}
+                className="flex items-center gap-1.5 text-[9px] uppercase tracking-[0.16em] text-paper/45 transition-colors duration-300 hover:text-accent"
+              >
+                Mail
+                <ArrowIcon direction="right" className="h-3 w-3 -rotate-45" />
+              </a>
+            </div>
+          </div>
+
           <ScrollReveal
-            containerClassName="mb-3 text-[10px] uppercase tracking-[0.2em] text-paper/50"
+            containerClassName="text-[9px] uppercase tracking-[0.16em] leading-relaxed text-paper/45 md:text-right"
             baseOpacity={0.14}
-            stagger={0.03}
+            stagger={0.02}
           >
-            Start a conversation
+            Available for commissions · Foshan / Shenzhen
+            <br />
+            Replies within 48 hours
           </ScrollReveal>
-          <a
-            href={`mailto:${site.email}`}
-            className="inline-block text-sm leading-6 text-paper/85 underline-offset-4 transition-colors duration-300 hover:text-accent hover:underline md:text-base"
-          >
-            {site.email}
-          </a>
         </div>
       </div>
 
