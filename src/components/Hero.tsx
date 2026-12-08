@@ -63,6 +63,7 @@ export function Hero() {
           alt={currentSlide.alt}
           className="h-full w-full object-cover"
           loading="eager"
+          fetchPriority="high"
           sizes="100vw"
         />
       </div>
@@ -75,6 +76,7 @@ export function Hero() {
             alt={incomingSlide.alt}
             className="h-full w-full object-cover"
             loading="eager"
+            fetchPriority="low"
           sizes="100vw"
           />
         </div>
@@ -138,11 +140,12 @@ export function Hero() {
                   aria-label={`Show ${slide.title.join(' ')}`}
                 >
                   <ResponsiveImage
-                    localSrc={slide.localSrc}
+                    localSrc={slide.localSrc.replace('/images/hero/', '/images/hero/thumbs/')}
                     placeholderSrc={slide.thumbnailPlaceholderSrc}
                     alt={slide.alt}
                     className="h-full w-full object-cover"
                     loading="eager"
+                    fetchPriority="low"
                     sizes="(max-width: 767px) 128px, 220px"
                   />
                   <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/5 to-ink/10" />

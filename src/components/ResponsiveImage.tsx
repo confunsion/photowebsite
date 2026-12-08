@@ -7,6 +7,7 @@ interface ResponsiveImageProps {
   className?: string
   sizes?: string
   loading?: 'lazy' | 'eager'
+  fetchPriority?: 'high' | 'low' | 'auto'
 }
 
 export function ResponsiveImage({
@@ -16,6 +17,7 @@ export function ResponsiveImage({
   className = '',
   sizes,
   loading = 'lazy',
+  fetchPriority,
 }: ResponsiveImageProps) {
   const [currentSrc, setCurrentSrc] = useState(localSrc)
 
@@ -30,6 +32,7 @@ export function ResponsiveImage({
       className={className}
       loading={loading}
       decoding="async"
+      fetchPriority={fetchPriority}
       sizes={sizes}
       onError={() => {
         if (currentSrc !== placeholderSrc) setCurrentSrc(placeholderSrc)
