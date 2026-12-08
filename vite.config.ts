@@ -61,6 +61,6 @@ function mediaManifest(): Plugin {
 }
 
 export default defineConfig({
-  base: '/',
+  base: process.env.VITE_BASE || '/',
   plugins: [react(), mediaManifest()],
 })
