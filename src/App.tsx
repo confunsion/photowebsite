@@ -7,7 +7,6 @@ import { Hero } from './components/Hero'
 import { Lightbox } from './components/Lightbox'
 import { PlaylistPlayer } from './components/PlaylistPlayer'
 import { Preloader } from './components/Preloader'
-import { TargetCursor } from './components/TargetCursor'
 import { Works } from './components/Works'
 import { galleryWorks, works } from './data/works'
 import { useLenis } from './hooks/useLenis'
@@ -48,7 +47,6 @@ export default function App() {
 
   return (
     <div className="bg-ink">
-      <TargetCursor targetSelector=".cursor-target" cursorColor="#ffffff" />
       <Header />
       <main>
         <Hero />
