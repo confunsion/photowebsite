@@ -161,7 +161,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="absolute bottom-7 left-5 z-20 flex items-center gap-4 md:bottom-9 md:left-8 md:gap-6 lg:bottom-5 xl:left-10">
+      <div className="absolute bottom-7 left-5 z-20 flex items-center gap-4 md:bottom-9 md:left-8 md:gap-6 lg:bottom-16 xl:left-10">
         <div className="flex items-center gap-2.5">
           <button
             type="button"

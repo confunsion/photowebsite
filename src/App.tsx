@@ -24,6 +24,7 @@ export default function App() {
   const triggerRef = useRef<HTMLButtonElement | null>(null)
   const [viewer, setViewer] = useState<ViewerState | null>(null)
   const [introDone, setIntroDone] = useState(false)
+  const [musicIntroOpen, setMusicIntroOpen] = useState(false)
 
   const openWork = useCallback((index: number, trigger: HTMLButtonElement) => {
     triggerRef.current = trigger
@@ -41,9 +42,9 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (viewer === null && introDone) lenisRef.current?.start()
+    if (viewer === null && introDone && !musicIntroOpen) lenisRef.current?.start()
     else lenisRef.current?.stop()
-  }, [viewer, introDone, lenisRef])
+  }, [viewer, introDone, musicIntroOpen, lenisRef])
 
   return (
     <div className="bg-ink">
@@ -61,7 +62,7 @@ export default function App() {
         activeIndex={viewer ? viewer.index : null}
         onClose={closeViewer}
       />
-      <PlaylistPlayer />
+      <PlaylistPlayer introReady={introDone} onIntroOpenChange={setMusicIntroOpen} />
       {!introDone && <Preloader onDone={() => setIntroDone(true)} />}
     </div>
   )
