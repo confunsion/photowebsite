@@ -83,7 +83,7 @@ export function Preloader({ onDone }: PreloaderProps) {
       role="status"
       aria-label="Loading portfolio"
     >
-      <div className="absolute left-6 top-1/2 origin-left -translate-y-1/2 scale-[1.9] text-left md:left-10">
+      <div className="absolute bottom-6 left-6 origin-bottom-left scale-[1.9] text-left md:bottom-10 md:left-10">
         <p className="text-[9px] uppercase tracking-[0.3em] text-muted">Loading</p>
         <p className="preloader__value mt-3" aria-hidden="true">
           {String(value).padStart(3, '0')}
