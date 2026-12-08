@@ -91,10 +91,10 @@ export function Contact() {
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
             <ScrollReveal
-              containerClassName="mb-3 text-[10px] uppercase tracking-[0.2em] text-paper/50"
-              baseOpacity={0.34}
-            enableBlur={false}
-            mode="enter"
+              containerClassName="mb-6 text-[10px] uppercase tracking-[0.2em] text-paper/50 md:mb-7"
+              baseOpacity={0.55}
+              enableBlur={false}
+              mode="enter"
               stagger={0.03}
             >
               Start a conversation
@@ -103,7 +103,7 @@ export function Contact() {
               <button
                 type="button"
                 onClick={copyEmail}
-                className="text-left text-[clamp(1.125rem,1.55vw,1.5rem)] leading-8 text-paper/85 underline-offset-4 transition-colors duration-300 hover:text-accent"
+                className="text-left text-[clamp(3rem,4vw,4em)] leading-none text-paper/85 underline-offset-4 transition-colors duration-300 hover:text-accent max-md:break-all"
                 aria-label={`Copy email address ${site.email}`}
               >
                 {copied ? 'Copied to clipboard' : site.email}
