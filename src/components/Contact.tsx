@@ -1,11 +1,28 @@
 import { site } from '../data/site'
+import { asset } from '../data/asset'
 import { ArrowIcon } from './ArrowIcon'
 import { ScrollReveal } from './ScrollReveal'
 
 export function Contact() {
   return (
-    <section id="contact" className="flex min-h-[100svh] flex-col justify-between pt-24 md:pt-32">
-      <div className="mx-auto w-full max-w-site px-5 md:px-8 xl:px-10">
+    <section
+      id="contact"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden pt-24 md:pt-32"
+    >
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <img
+          src={asset('/images/contact/bg.jpg')}
+          alt=""
+          loading="lazy"
+          className="h-full w-full scale-110 object-cover opacity-40 blur-[18px]"
+          onError={(event) => {
+            event.currentTarget.style.display = 'none'
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/75 via-ink/88 to-ink" />
+      </div>
+
+      <div className="relative mx-auto w-full max-w-site px-5 md:px-8 xl:px-10">
         <div className="flex items-start justify-between">
           <ScrollReveal
             containerClassName="text-[10px] uppercase tracking-[0.22em] text-muted"
@@ -22,10 +39,12 @@ export function Contact() {
             Have a story worth telling? Let&apos;s talk.
           </ScrollReveal>
         </div>
+      </div>
 
-        <div className="my-24 md:my-32">
+      <div className="relative mx-auto flex w-full max-w-site flex-1 items-end px-5 pb-16 md:px-8 md:pb-20 xl:px-10">
+        <div>
           <ScrollReveal
-            containerClassName="mb-7 text-[10px] uppercase tracking-[0.2em] text-paper/50"
+            containerClassName="mb-3 text-[10px] uppercase tracking-[0.2em] text-paper/50"
             baseOpacity={0.14}
             stagger={0.03}
           >
@@ -33,17 +52,14 @@ export function Contact() {
           </ScrollReveal>
           <a
             href={`mailto:${site.email}`}
-            data-cursor-label="WRITE"
-            className="email-link cursor-target font-serif text-[clamp(2.65rem,7.4vw,8.4rem)] leading-[0.9] tracking-[-0.035em] text-paper transition-colors duration-300 hover:text-accent"
+            className="inline-block text-sm leading-6 text-paper/85 underline-offset-4 transition-colors duration-300 hover:text-accent hover:underline md:text-base"
           >
-            <ScrollReveal as="span" inline baseOpacity={0.12} smoothing={0.1}>
-              <span>{site.email}</span>
-            </ScrollReveal>
+            {site.email}
           </a>
         </div>
       </div>
 
-      <footer className="mx-auto w-full max-w-site px-5 pb-7 md:px-8 md:pb-9 xl:px-10">
+      <footer className="relative mx-auto w-full max-w-site px-5 pb-7 md:px-8 md:pb-9 xl:px-10">
         <div className="flex flex-col gap-8 border-t border-paper/15 pt-7 md:flex-row md:items-end md:justify-between">
           <div>
             <ScrollReveal
