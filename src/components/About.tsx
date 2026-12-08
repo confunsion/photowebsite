@@ -9,7 +9,9 @@ export function About() {
       <div className="mx-auto max-w-site px-5 md:px-8 xl:px-10">
         <ScrollReveal
           containerClassName="mb-16 text-[10px] uppercase tracking-[0.22em] text-muted md:mb-24"
-          baseOpacity={0.14}
+          baseOpacity={0.34}
+          enableBlur={false}
+          mode="enter"
           stagger={0.03}
         >
           03 / About
@@ -26,7 +28,9 @@ export function About() {
             />
             <ScrollReveal
               containerClassName="!mt-10 text-[9px] uppercase tracking-[0.18em] text-muted"
-              baseOpacity={0.14}
+              baseOpacity={0.34}
+          enableBlur={false}
+          mode="enter"
               stagger={0.03}
             >
               {site.location}
@@ -37,7 +41,9 @@ export function About() {
             <ScrollReveal
               as="h2"
               containerClassName="max-w-[760px] font-serif text-5xl leading-[0.95] tracking-[-0.025em] text-paper md:text-7xl lg:text-8xl"
-              baseOpacity={0.12}
+              baseOpacity={0.34}
+              enableBlur={false}
+              mode="enter"
               stagger={0.05}
               blurStrength={5}
               smoothing={0.1}
@@ -71,7 +77,9 @@ export function About() {
                   <ScrollReveal
                     as="dt"
                     containerClassName="order-2 mt-3 max-w-[130px] text-[9px] uppercase leading-relaxed tracking-[0.14em] text-muted md:text-[10px]"
-                    baseOpacity={0.14}
+                    baseOpacity={0.34}
+          enableBlur={false}
+          mode="enter"
                     stagger={0.02}
                   >
                     {stat.label}
@@ -79,7 +87,9 @@ export function About() {
                   <ScrollReveal
                     as="dd"
                     containerClassName="order-1 font-serif text-5xl leading-none text-paper md:text-7xl"
-                    baseOpacity={0.12}
+                    baseOpacity={0.34}
+              enableBlur={false}
+              mode="enter"
                     stagger={0.02}
                   >
                     {stat.value}
