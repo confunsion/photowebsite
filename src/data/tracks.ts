@@ -26,7 +26,7 @@ export const tracks: Track[] = [
   {
     id: 'always',
     title: 'Always',
-    artist: 'Elias North',
+    artist: '陈凯鹏',
     src: asset('/audio/03-Always.mp3'),
     cover: asset('/images/covers/cover-03.jpg'),
   },

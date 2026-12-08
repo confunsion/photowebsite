@@ -50,6 +50,7 @@ export function PlaylistPlayer({
 }) {
   const audioRef = useRef<HTMLAudioElement>(null)
   const orbRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
   const introLayerRef = useRef<HTMLDivElement>(null)
   const introCardRef = useRef<HTMLDivElement>(null)
   const wantPlay = useRef(false)
@@ -146,8 +147,17 @@ export function PlaylistPlayer({
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setOpen(false)
     }
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node
+      if (panelRef.current?.contains(target) || orbRef.current?.contains(target)) return
+      setOpen(false)
+    }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onPointerDown)
+    }
   }, [open])
 
   const seek = (event: ChangeEvent<HTMLInputElement>) => {
@@ -224,7 +234,7 @@ export function PlaylistPlayer({
         <span className="pl-orb__core">{playing ? <PauseIcon /> : <PlayIcon />}</span>
       </button>
 
-      <div className={`pl-panel ${open ? 'is-open' : ''}`} aria-hidden={!open}>
+      <div ref={panelRef} className={`pl-panel ${open ? 'is-open' : ''}`} aria-hidden={!open}>
         <TiltedCard
           className="pl-card"
           containerWidth={300}

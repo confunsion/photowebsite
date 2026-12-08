@@ -44,7 +44,7 @@ export function Works({ onSelect }: WorksProps) {
             </ScrollReveal>
             <div className="w-[70vw] max-w-[820px]">
               <MaskedHeading
-                text="Field notes."
+                text="Photo Notes."
                 tag="h2"
                 src={heroSlides[0].placeholderSrc}
                 className="font-serif text-paper"

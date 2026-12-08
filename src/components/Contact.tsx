@@ -44,12 +44,12 @@ export function Contact() {
           src={asset('/images/contact/bg.jpg')}
           alt=""
           loading="lazy"
-          className="h-full w-full scale-110 object-cover opacity-60 blur-[18px]"
+          className="h-full w-full scale-110 object-cover opacity-90 blur-[6px]"
           onError={(event) => {
             event.currentTarget.style.display = 'none'
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/35 via-ink/55 to-ink/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/100 via-ink/10 to-ink/80" />
       </div>
 
       <div className="relative mx-auto w-full max-w-site px-5 md:px-8 xl:px-10">
@@ -75,7 +75,7 @@ export function Contact() {
         </div>
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-site flex-1 items-center px-5 md:px-8 xl:px-10">
+      <div className="relative mx-auto flex w-full max-w-site flex-1 items-end px-5 pt-20 pb-16 md:px-8 md:pt-28 md:pb-4 xl:px-10">
         <ScrollReveal
           containerClassName="max-w-[19ch] font-serif text-[clamp(2rem,4.2vw,3.75rem)] leading-[1.02] tracking-[-0.03em] text-paper/90"
           baseOpacity={0.34}
@@ -91,7 +91,7 @@ export function Contact() {
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
             <ScrollReveal
-              containerClassName="mb-6 text-[10px] uppercase tracking-[0.2em] text-paper/50 md:mb-7"
+              containerClassName="mb-6 text-[10px] uppercase tracking-[0.2em] text-paper/50 md:mb-2"
               baseOpacity={0.55}
               enableBlur={false}
               mode="enter"

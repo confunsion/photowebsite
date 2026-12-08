@@ -1,7 +1,7 @@
 import { asset } from './asset'
 
 export const site = {
-  name: 'Elias North',
+  name: '陈凯鹏',
   role: 'Photographer & Visual Storyteller',
   location: 'Based in Foshan, working across Guangdong',
   email: '13674012312@163.com',
@@ -11,14 +11,14 @@ export const site = {
     alt: 'Portrait of photographer Elias North',
   },
   about: [
-    'I photograph the spaces between movement and stillness.',
-    'Drawn to natural light, street rituals and the people who keep a city moving.',
-    'Available across Guangdong for editorial, commercial and personal projects.',
+    '从一台旧相机开始，我学会慢下来看。',
+    '我拍日常里容易被忽略的瞬间，一束斜光、一个停顿的表情、一条在变旧的街。',
+    '不追求宏大，只希望照片能让人多停留两秒。',
   ],
   stats: [
-    { value: '12', label: 'Years photographing' },
-    { value: '18', label: 'Countries explored' },
-    { value: '24', label: 'Brands collaborated with' },
+    { value: '03', label: 'YEARS OF PRACTICE' },
+    { value: '03', label: 'CITIES PHOTOGRAPHED' },
+    { value: '08', label: 'SERIES COMPLETED' },
   ],
   socials: [
     { label: 'Instagram', href: 'https://www.instagram.com/' },
