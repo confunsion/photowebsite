@@ -44,26 +44,30 @@ export function Contact() {
           src={asset('/images/contact/bg.jpg')}
           alt=""
           loading="lazy"
-          className="h-full w-full scale-110 object-cover opacity-40 blur-[18px]"
+          className="h-full w-full scale-110 object-cover opacity-60 blur-[18px]"
           onError={(event) => {
             event.currentTarget.style.display = 'none'
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/75 via-ink/88 to-ink" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/35 via-ink/55 to-ink/90" />
       </div>
 
       <div className="relative mx-auto w-full max-w-site px-5 md:px-8 xl:px-10">
         <div className="flex items-start justify-between">
           <ScrollReveal
             containerClassName="text-[10px] uppercase tracking-[0.22em] text-muted"
-            baseOpacity={0.14}
+            baseOpacity={0.34}
+            enableBlur={false}
+            mode="enter"
             stagger={0.03}
           >
             04 / Contact
           </ScrollReveal>
           <ScrollReveal
             containerClassName="max-w-[220px] text-right text-xs font-light leading-relaxed text-paper/55"
-            baseOpacity={0.16}
+            baseOpacity={0.36}
+            enableBlur={false}
+            mode="enter"
             stagger={0.04}
           >
             Have a story worth telling? Let&apos;s talk.
@@ -74,7 +78,9 @@ export function Contact() {
       <div className="relative mx-auto flex w-full max-w-site flex-1 items-center px-5 md:px-8 xl:px-10">
         <ScrollReveal
           containerClassName="max-w-[19ch] font-serif text-[clamp(2rem,4.2vw,3.75rem)] leading-[1.02] tracking-[-0.03em] text-paper/90"
-          baseOpacity={0.14}
+          baseOpacity={0.34}
+          enableBlur={false}
+          mode="enter"
           stagger={0.04}
         >
           Let&apos;s make something worth looking at.
@@ -86,7 +92,9 @@ export function Contact() {
           <div>
             <ScrollReveal
               containerClassName="mb-3 text-[10px] uppercase tracking-[0.2em] text-paper/50"
-              baseOpacity={0.14}
+              baseOpacity={0.34}
+            enableBlur={false}
+            mode="enter"
               stagger={0.03}
             >
               Start a conversation
@@ -95,7 +103,7 @@ export function Contact() {
               <button
                 type="button"
                 onClick={copyEmail}
-                className="text-left text-sm leading-6 text-paper/85 underline-offset-4 transition-colors duration-300 hover:text-accent md:text-base"
+                className="text-left text-[clamp(1.125rem,1.55vw,1.5rem)] leading-8 text-paper/85 underline-offset-4 transition-colors duration-300 hover:text-accent"
                 aria-label={`Copy email address ${site.email}`}
               >
                 {copied ? 'Copied to clipboard' : site.email}
@@ -112,7 +120,9 @@ export function Contact() {
 
           <ScrollReveal
             containerClassName="text-[9px] uppercase tracking-[0.16em] leading-relaxed text-paper/45 md:text-right"
-            baseOpacity={0.14}
+            baseOpacity={0.34}
+            enableBlur={false}
+            mode="enter"
             stagger={0.02}
           >
             Available for commissions · Foshan / Shenzhen
@@ -127,14 +137,18 @@ export function Contact() {
           <div>
             <ScrollReveal
               containerClassName="text-[10px] uppercase tracking-[0.18em] text-paper/70"
-              baseOpacity={0.14}
+              baseOpacity={0.34}
+            enableBlur={false}
+            mode="enter"
               stagger={0.03}
             >
               {site.name}
             </ScrollReveal>
             <ScrollReveal
               containerClassName="mt-2 text-[9px] uppercase tracking-[0.14em] text-muted"
-              baseOpacity={0.14}
+              baseOpacity={0.34}
+            enableBlur={false}
+            mode="enter"
               stagger={0.02}
             >
               © {new Date().getFullYear()} / All images reserved
@@ -150,7 +164,7 @@ export function Contact() {
                   rel="noreferrer"
                   className="group flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-paper/65 transition-colors duration-300 hover:text-accent"
                 >
-                  <ScrollReveal as="span" inline baseOpacity={0.14} stagger={0.02}>
+                  <ScrollReveal as="span" inline baseOpacity={0.5} enableBlur={false} mode="enter" stagger={0.02}>
                     {social.label}
                   </ScrollReveal>
                   <ArrowIcon direction="right" className="h-3.5 w-3.5 -rotate-45" />
