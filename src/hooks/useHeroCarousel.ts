@@ -122,7 +122,7 @@ export function useHeroCarousel(rootRef: RefObject<HTMLElement>, slides: HeroSli
     gsap.set(incomingBackground, { clipPath: initialClip, willChange: 'clip-path' })
     gsap.set(incomingImage, { scale: 1.1, willChange: 'transform' })
     gsap.set(track, { x: direction === -1 ? -step : 0, willChange: 'transform' })
-    gsap.set(incomingLines, { yPercent: direction === 1 ? 110 : -110 })
+    gsap.set(incomingLines, { yPercent: direction === 1 ? 110 : -110, opacity: 0 })
     gsap.set(incomingAux, { y: direction === 1 ? 18 : -18, opacity: 0 })
     gsap.set([...currentLines, ...incomingLines], { willChange: 'transform' })
     gsap.set([...currentAux, ...incomingAux], { willChange: 'transform, opacity' })
@@ -169,6 +169,7 @@ export function useHeroCarousel(rootRef: RefObject<HTMLElement>, slides: HeroSli
         stagger: 0.04,
         ease: 'power3.in',
       }, 0.08)
+      .to(currentLines, { opacity: 0, duration: 0.2, stagger: 0.03, ease: 'power1.in' }, 0.08)
       .to(currentAux, { y: direction === 1 ? -12 : 12, opacity: 0, duration: 0.35, ease: 'power2.in' }, 0.08)
       .to(incomingAux, {
         y: 0,
@@ -183,6 +184,7 @@ export function useHeroCarousel(rootRef: RefObject<HTMLElement>, slides: HeroSli
         stagger: 0.08,
         ease: 'power4.out',
       }, 0.52)
+      .to(incomingLines, { opacity: 1, duration: 0.26, stagger: 0.06, ease: 'power2.out' }, 0.66)
 
     return () => {
       timeline.kill()
