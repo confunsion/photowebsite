@@ -26,12 +26,12 @@ export function WorkCard({ work, index, onSelect }: WorkCardProps) {
             sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
           />
           <div className="work-card__shade pointer-events-none absolute inset-0" />
-          <div className="work-card__meta pointer-events-none absolute inset-0 flex flex-col justify-between p-5 md:p-6">
+          <div className="work-card__meta pointer-events-none absolute inset-0 flex flex-col justify-between p-4 md:p-6">
             <span className="text-[10px] tabular-nums tracking-[0.18em] text-paper/75">
               {String(index + 1).padStart(2, '0')}
             </span>
             <div>
-              <h3 className="font-serif text-3xl leading-none text-paper md:text-4xl">{work.title}</h3>
+              <h3 className="font-serif text-2xl leading-none text-paper sm:text-3xl md:text-4xl">{work.title}</h3>
               <p className="mt-2 text-[9px] uppercase tracking-[0.18em] text-paper/70 md:text-[10px]">
                 {work.location}
               </p>

@@ -119,16 +119,26 @@
     flex-direction: column;
     perspective: none;
     height: auto !important;
+    gap: 8px;
   }
 
   .ag-panel {
-    min-height: 84px;
+    flex: 0 0 auto;
+    height: 68px;
+    min-height: 0;
     transform: none !important;
+    will-change: auto;
+    transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ag-panel--active {
+    height: 300px;
   }
 
   .accordion-gallery .ag-panel__media {
     width: 100%;
-    height: var(--ag-media-size);
+    height: 100%;
+    transform: translate(-50%, -50%) !important;
   }
 
   .ag-panel__label {

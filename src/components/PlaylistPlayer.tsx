@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ChangeEvent } from 'react'
+import { createPortal } from 'react-dom'
 import gsap from 'gsap'
 import { tracks } from '../data/tracks'
 import { ArrowIcon } from './ArrowIcon'
@@ -191,8 +192,9 @@ export function PlaylistPlayer({
         }}
       />
 
-      {intro === 'card' && (
-        <div className="pl-intro" ref={introLayerRef} onClick={() => closeIntro(false)}>
+      {intro === 'card' &&
+        createPortal(
+          <div className="pl-intro" ref={introLayerRef} onClick={() => closeIntro(false)}>
           <div
             className="pl-intro__card"
             ref={introCardRef}
@@ -217,8 +219,9 @@ export function PlaylistPlayer({
               {track.title} · {track.artist}
             </p>
           </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
 
       <button
         ref={orbRef}

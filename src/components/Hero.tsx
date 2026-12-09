@@ -55,7 +55,7 @@ export function Hero() {
   const incomingSlide = transition ? heroSlides[transition.to] : null
 
   return (
-    <section ref={heroRef} id="top" className="relative h-[100svh] min-h-[680px] overflow-hidden bg-ink" aria-label="Featured photography" style={{ '--thumb-w': 'clamp(6.4rem,10.8vw,10.5rem)' } as CSSProperties}>
+    <section ref={heroRef} id="top" className="relative h-[100svh] min-h-[600px] overflow-hidden bg-ink md:min-h-[680px]" aria-label="Featured photography" style={{ '--thumb-w': 'clamp(6.4rem,10.8vw,10.5rem)' } as CSSProperties}>
       <div data-hero-current-background key={currentSlide.id} className="absolute inset-0">
         <ResponsiveImage
           localSrc={currentSlide.localSrc}
@@ -85,9 +85,9 @@ export function Hero() {
       )}
       <div className="hero-shade pointer-events-none absolute inset-0 z-[15]" />
 
-      <div className="relative z-20 mx-auto grid h-full max-w-site grid-rows-[1fr_auto] gap-5 px-5 pb-32 pt-24 md:px-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:grid-rows-1 lg:items-center lg:gap-10 lg:pb-[76px] xl:px-10">
+      <div className="relative z-20 mx-auto grid h-full max-w-site grid-rows-[1fr_auto] gap-4 px-5 pb-28 pt-20 sm:gap-5 md:px-8 md:pb-32 md:pt-24 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:grid-rows-1 lg:items-center lg:gap-10 lg:pb-[76px] xl:px-10">
         <div className="relative self-center lg:translate-y-[6vh]">
-          <div className="relative h-[205px] md:h-[290px] lg:h-[330px]" aria-live="polite">
+          <div className="relative h-[180px] md:h-[290px] lg:h-[330px]" aria-live="polite">
             <HeroCopy key={currentSlide.id} slide={currentSlide} type="current" />
             {incomingSlide && <HeroCopy slide={incomingSlide} type="incoming" />}
           </div>
@@ -138,7 +138,7 @@ export function Hero() {
                   data-slide-index={slideIndex}
                   disabled={isTransitioning}
                   onClick={() => goTo(slideIndex, 1)}
-                  className="group relative aspect-[2/3] w-28 shrink-0 overflow-hidden rounded-lg bg-[#151515] text-left shadow-[0_18px_45px_rgba(0,0,0,0.24)] sm:w-32 md:w-36 lg:w-[var(--thumb-w)]"
+                  className="group relative aspect-[2/3] w-24 shrink-0 overflow-hidden rounded-lg bg-[#151515] text-left shadow-[0_18px_45px_rgba(0,0,0,0.24)] sm:w-32 md:w-36 lg:w-[var(--thumb-w)]"
                   aria-label={`Show ${slide.title.join(' ')}`}
                 >
                   <ResponsiveImage
