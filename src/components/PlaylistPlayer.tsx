@@ -263,8 +263,9 @@ export function PlaylistPlayer({
                   key={track.cover}
                   src={track.cover}
                   alt=""
-                  className="pl-cover__img"
+                  className="pl-cover__img img-scan"
                   draggable={false}
+                  onLoad={(event) => event.currentTarget.classList.remove('img-scan')}
                   onError={() => setCoverOk(false)}
                 />
               )}

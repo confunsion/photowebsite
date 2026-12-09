@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 interface ResponsiveImageProps {
   localSrc: string
@@ -22,21 +22,45 @@ export function ResponsiveImage({
   fetchPriority,
 }: ResponsiveImageProps) {
   const [currentSrc, setCurrentSrc] = useState(localSrc)
+  const [loaded, setLoaded] = useState(false)
+  const [inView, setInView] = useState(false)
+  const imgRef = useRef<HTMLImageElement>(null)
 
   useEffect(() => {
     setCurrentSrc(localSrc)
+    setLoaded(false)
   }, [localSrc])
+
+  useEffect(() => {
+    const node = imgRef.current
+    if (!node) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setInView(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '240px' },
+    )
+
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <img
+      ref={imgRef}
       src={currentSrc}
       srcSet={currentSrc === localSrc ? srcSet : undefined}
       alt={alt}
-      className={className}
+      className={`${className}${inView && !loaded ? ' img-scan' : ''}`}
       loading={loading}
       decoding="async"
       fetchPriority={fetchPriority}
       sizes={sizes}
+      onLoad={() => setLoaded(true)}
       onError={() => {
         if (currentSrc !== placeholderSrc) setCurrentSrc(placeholderSrc)
       }}

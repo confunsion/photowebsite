@@ -245,8 +245,10 @@ export function AccordionGallery({
                 <img
                   src={item.image}
                   alt={item.alt || item.label || ''}
+                  className="img-scan"
                   draggable={false}
                   loading="lazy"
+                  onLoad={(event) => event.currentTarget.classList.remove('img-scan')}
                   onError={(event) => {
                     const img = event.currentTarget
                     if (item.fallback && img.dataset.fallback !== 'true') {

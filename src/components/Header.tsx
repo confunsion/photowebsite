@@ -13,7 +13,7 @@ export function Header() {
       <div className="mx-auto flex h-24 max-w-site items-center justify-between px-5 md:px-8 xl:px-10">
         <a
           href="#top"
-          className="text-[11px] font-medium uppercase tracking-[0.2em] text-paper transition-colors duration-300 hover:text-accent"
+          className="text-[16px] font-medium uppercase tracking-[0.2em] text-paper transition-colors duration-300 hover:text-accent"
           aria-label={`${site.name}, back to top`}
         >
           {site.name}
