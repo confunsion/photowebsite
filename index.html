@@ -11,8 +11,28 @@
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
     <link rel="preload" as="image" href="/images/hero/hero-01.jpg" fetchpriority="high" />
     <title>Elias North — Photographer</title>
+    <style>
+      #boot { position: fixed; inset: 0; z-index: 300; background: #0a0a0a; display: flex; align-items: flex-end; padding: 1.5rem; }
+      @media (min-width: 768px) { #boot { padding: 2.5rem; } }
+      #boot .b-inner { transform: scale(1.9); transform-origin: 0 100%; text-align: left; }
+      #boot .b-label { margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 9px; line-height: 1.4; letter-spacing: 0.3em; text-transform: uppercase; color: #6b6b6b; }
+      #boot .b-val { margin: 0.75rem 0 0; visibility: hidden; font-family: ui-monospace, 'SFMono-Regular', 'Courier New', monospace; font-size: clamp(3rem, 7vw, 6rem); font-weight: 700; line-height: 0.82; letter-spacing: 0.04em; color: #ededea; }
+      #boot .b-cells { margin-top: 1rem; display: flex; justify-content: flex-end; gap: 4px; }
+      #boot .b-cells span { width: 6px; height: 6px; background: rgba(237, 237, 234, 0.16); animation: b-pulse 1.4s ease-in-out infinite; animation-delay: calc(var(--i) * 0.06s); }
+      @keyframes b-pulse { 0%, 70%, 100% { background: rgba(237, 237, 234, 0.16); } 35% { background: rgba(237, 237, 234, 0.6); } }
+      @media (prefers-reduced-motion: reduce) { #boot .b-cells span { animation: none; } }
+    </style>
   </head>
   <body>
+    <div id="boot" aria-hidden="true">
+      <div class="b-inner">
+        <p class="b-label">Loading</p>
+        <p class="b-val">000</p>
+        <div class="b-cells">
+          <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span><span style="--i:8"></span><span style="--i:9"></span><span style="--i:10"></span><span style="--i:11"></span><span style="--i:12"></span><span style="--i:13"></span><span style="--i:14"></span><span style="--i:15"></span><span style="--i:16"></span><span style="--i:17"></span><span style="--i:18"></span><span style="--i:19"></span>
+        </div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

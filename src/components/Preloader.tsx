@@ -1,9 +1,86 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
+import { asset } from '../data/asset'
 import { heroSlides } from '../data/works'
 
-const MIN_DURATION = 900
 const CELLS = 20
+const MIN_DURATION = 700
+const FONT_TIMEOUT = 2500
+const HARD_TIMEOUT = 20000
+
+const thumbOf = (src: string) => src.replace('/images/hero/', '/images/hero/thumbs/')
+
+const criticalAssets = () => [
+  heroSlides[0].localSrc,
+  asset('/images/covers/cover-01.jpg'),
+  ...heroSlides.map((slide) => thumbOf(slide.localSrc)),
+]
+
+async function loadWithProgress(
+  urls: string[],
+  onRatio: (ratio: number) => void,
+  signal: AbortSignal,
+) {
+  const sizes = await Promise.all(
+    urls.map(async (url) => {
+      try {
+        const res = await fetch(url, { method: 'HEAD', signal })
+        return Number(res.headers.get('content-length')) || 0
+      } catch {
+        return 0
+      }
+    }),
+  )
+
+  const byteMode = sizes.every((size) => size > 0)
+  const weights = byteMode ? sizes : urls.map(() => 1)
+  const total = weights.reduce((sum, weight) => sum + weight, 0)
+  let settled = 0
+
+  await Promise.all(
+    urls.map(async (url, index) => {
+      try {
+        const res = await fetch(url, { signal })
+        if (!res.body) throw new Error('no stream')
+        const reader = res.body.getReader()
+        let received = 0
+
+        for (;;) {
+          const { done, value } = await reader.read()
+          if (done) break
+          received += value.byteLength
+          if (byteMode) onRatio(Math.min((settled + received) / total, 0.99))
+        }
+      } catch {
+        // 单个资源失败不阻塞揭幕，按已完成处理
+      } finally {
+        settled += weights[index]
+        onRatio(Math.min(settled / total, 0.99))
+      }
+    }),
+  )
+
+  onRatio(1)
+}
+
+function warmRemainingSlides() {
+  const rest = heroSlides.slice(1)
+
+  void (async () => {
+    for (const slide of rest) {
+      await new Promise<void>((resolve) => {
+        const image = new Image()
+        image.onload = () => {
+          const decoded = image.decode()
+          if (decoded) decoded.then(() => resolve(), () => resolve())
+          else resolve()
+        }
+        image.onerror = () => resolve()
+        image.src = slide.localSrc
+      })
+    }
+  })()
+}
 
 interface PreloaderProps {
   onDone: () => void
@@ -12,27 +89,27 @@ interface PreloaderProps {
 export function Preloader({ onDone }: PreloaderProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const finishedRef = useRef(false)
+  const readyRef = useRef(false)
+  const ratioRef = useRef(0)
+  const shownRef = useRef(0)
   const [value, setValue] = useState(0)
 
   useEffect(() => {
+    document.getElementById('boot')?.remove()
+
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const started = performance.now()
-    const image = new Image()
-    let loaded = false
-    let raf = 0
-
-    const markLoaded = () => {
-      loaded = true
-    }
-
-    image.addEventListener('load', markLoaded)
-    image.addEventListener('error', markLoaded)
-    image.src = heroSlides[0].localSrc
+    const controller = new AbortController()
+    const hardStop = window.setTimeout(() => {
+      controller.abort()
+      readyRef.current = true
+    }, HARD_TIMEOUT)
 
     const finish = () => {
       if (finishedRef.current) return
       finishedRef.current = true
       setValue(100)
+      warmRemainingSlides()
 
       const node = rootRef.current
       if (!node || reduced) {
@@ -49,19 +126,40 @@ export function Preloader({ onDone }: PreloaderProps) {
       })
     }
 
+    const run = async () => {
+      try {
+        await loadWithProgress(criticalAssets(), (ratio) => {
+          ratioRef.current = Math.max(ratioRef.current, ratio)
+        }, controller.signal)
+
+        await Promise.race([
+          document.fonts?.ready ?? Promise.resolve(),
+          new Promise((resolve) => window.setTimeout(resolve, FONT_TIMEOUT)),
+        ])
+      } finally {
+        window.clearTimeout(hardStop)
+        readyRef.current = true
+      }
+    }
+
+    void run()
+
+    let raf = 0
     const tick = () => {
       if (finishedRef.current) return
 
       const elapsed = performance.now() - started
+      const target = readyRef.current ? 100 : Math.min(ratioRef.current * 100, 99)
+      shownRef.current += (target - shownRef.current) * 0.16
+      if (target - shownRef.current < 0.4) shownRef.current = target
 
-      if (loaded && elapsed >= MIN_DURATION) {
+      setValue(Math.round(shownRef.current))
+
+      if (readyRef.current && shownRef.current >= 99.4 && elapsed >= MIN_DURATION) {
         finish()
         return
       }
 
-      const cap = loaded ? 96 : 86
-      const ratio = Math.min(elapsed / MIN_DURATION, 1)
-      setValue((previous) => Math.max(previous, Math.round(ratio * cap)))
       raf = requestAnimationFrame(tick)
     }
 
@@ -69,8 +167,8 @@ export function Preloader({ onDone }: PreloaderProps) {
 
     return () => {
       cancelAnimationFrame(raf)
-      image.removeEventListener('load', markLoaded)
-      image.removeEventListener('error', markLoaded)
+      window.clearTimeout(hardStop)
+      controller.abort()
     }
   }, [onDone])
 
