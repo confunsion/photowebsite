@@ -1,5 +1,5 @@
 import { useRef, type CSSProperties } from 'react'
-import { heroSlides, type HeroSlide } from '../data/works'
+import { heroSlides, heroSrcSet, type HeroSlide } from '../data/works'
 import { useHeroCarousel } from '../hooks/useHeroCarousel'
 import { ArrowIcon } from './ArrowIcon'
 import { ResponsiveImage } from './ResponsiveImage'
@@ -65,6 +65,7 @@ export function Hero() {
           loading="eager"
           fetchPriority="high"
           sizes="100vw"
+          srcSet={heroSrcSet(currentSlide.localSrc)}
         />
       </div>
 
@@ -78,6 +79,7 @@ export function Hero() {
             loading="eager"
             fetchPriority="low"
           sizes="100vw"
+          srcSet={heroSrcSet(incomingSlide.localSrc)}
           />
         </div>
       )}

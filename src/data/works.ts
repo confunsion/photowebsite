@@ -53,6 +53,22 @@ function createWork({ files, ...work }: WorkSource): Work {
 
 const heroPlaceholder = 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=88'
 
+export const HERO_WIDTHS = [960, 1440, 2400] as const
+
+export function heroVariant(src: string, width: number): string {
+  if (width >= 2400) return src
+  return src.replace(/\.jpg$/, `-${width}.jpg`)
+}
+
+export function heroSrcSet(src: string): string {
+  return HERO_WIDTHS.map((width) => `${heroVariant(src, width)} ${width}w`).join(', ')
+}
+
+export function heroSrcFor(src: string, requiredWidth: number): string {
+  const width = HERO_WIDTHS.find((candidate) => candidate >= requiredWidth) ?? 2400
+  return heroVariant(src, width)
+}
+
 export const heroSlides: HeroSlide[] = [
   {
     id: 'silent-altitudes',

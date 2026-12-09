@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { asset } from '../data/asset'
-import { heroSlides } from '../data/works'
+import { heroSlides, heroSrcFor } from '../data/works'
 
 const CELLS = 20
 const MIN_DURATION = 700
@@ -10,8 +10,10 @@ const HARD_TIMEOUT = 20000
 
 const thumbOf = (src: string) => src.replace('/images/hero/', '/images/hero/thumbs/')
 
+const neededWidth = () => Math.ceil(window.innerWidth * Math.min(window.devicePixelRatio || 1, 3))
+
 const criticalAssets = () => [
-  heroSlides[0].localSrc,
+  heroSrcFor(heroSlides[0].localSrc, neededWidth()),
   asset('/images/covers/cover-01.jpg'),
   ...heroSlides.map((slide) => thumbOf(slide.localSrc)),
 ]
@@ -65,6 +67,7 @@ async function loadWithProgress(
 
 function warmRemainingSlides() {
   const rest = heroSlides.slice(1)
+  const width = neededWidth()
 
   void (async () => {
     for (const slide of rest) {
@@ -76,7 +79,7 @@ function warmRemainingSlides() {
           else resolve()
         }
         image.onerror = () => resolve()
-        image.src = slide.localSrc
+        image.src = heroSrcFor(slide.localSrc, width)
       })
     }
   })()
